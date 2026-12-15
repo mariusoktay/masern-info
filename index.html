@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masern – Eine Krankheit, die man nicht unterschätzen darf</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --surface-alt: #f5f5f7;
+      --text-primary: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --text-body: #333336;
+      --hairline: rgba(0, 0, 0, 0.06);
+
+      --apple-blue: #0071e3;
+      --apple-blue-active: #005bb5;
+      --apple-red: #d70015;
+      --apple-red-tint: rgba(255, 59, 48, 0.12);
+      --apple-orange: #b25000;
+      --apple-orange-tint: rgba(255, 149, 0, 0.15);
+      --apple-green: #1f7a34;
+      --apple-green-tint: rgba(52, 199, 89, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.5;
+      padding: 16px 14px 44px;
+    }
+
+    .page {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Apple-style Video Container ganz oben */
+    .video-card {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #e3f2fd;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      border: 1px solid var(--hairline);
+      margin-bottom: 20px;
+    }
+
+    .video-card video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 4px 4px 22px;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      margin-bottom: 8px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.018em;
+      line-height: 1.3;
+      color: var(--text-secondary);
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 20px 18px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--hairline);
+    }
+
+    /* Kernaussage */
+    .lead-card {
+      padding: 22px 18px;
+      margin-bottom: 16px;
+    }
+
+    .lead-text {
+      font-size: 1.08rem;
+      font-weight: 500;
+      line-height: 1.62;
+      letter-spacing: -0.012em;
+      color: var(--text-primary);
+    }
+
+    .hl {
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 7px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .hl-masern {
+      background: var(--apple-red-tint);
+      color: var(--apple-red);
+    }
+
+    .hl-ansteckend {
+      background: var(--apple-orange-tint);
+      color: var(--apple-orange);
+    }
+
+    .hl-folgen {
+      background: var(--apple-red-tint);
+      color: var(--apple-red);
+    }
+
+    .hl-impfung {
+      background: var(--apple-green-tint);
+      color: var(--apple-green);
+    }
+
+    /* Typografie in Karten */
+    .eyebrow {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .card h2 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -0.018em;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.94rem;
+      color: var(--text-body);
+      margin-bottom: 10px;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .card strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Komplikationen Liste */
+    .risk-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .risk-item {
+      background: var(--surface-alt);
+      border-radius: 13px;
+      padding: 12px 14px;
+    }
+
+    .risk-item strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--apple-red);
+      margin-bottom: 2px;
+    }
+
+    .risk-item span {
+      display: block;
+      font-size: 0.86rem;
+      line-height: 1.4;
+      color: var(--text-secondary);
+    }
+
+    .callout {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: var(--apple-orange-tint);
+      color: #7c3700;
+      font-size: 0.86rem;
+      line-height: 1.4;
+    }
+
+    .callout strong {
+      color: #5c2800;
+    }
+
+    /* Impf-Zeitplan */
+    .dose-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .dose-pill {
+      background: var(--apple-green-tint);
+      border-radius: 13px;
+      padding: 12px 14px;
+    }
+
+    .dose-pill span {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--apple-green);
+      margin-bottom: 2px;
+    }
+
+    .dose-pill strong {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Kennzahlen */
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .metric {
+      background: var(--surface-alt);
+      border-radius: 13px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .metric.wide {
+      grid-column: 1 / -1;
+    }
+
+    .metric-value {
+      display: block;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--apple-blue);
+    }
+
+    .metric-label {
+      display: block;
+      font-size: 0.78rem;
+      line-height: 1.3;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Desktop/Tablet Anpassung */
+    @media (min-width: 520px) {
+      body {
+        padding: 32px 20px 56px;
+      }
+      .video-card {
+        margin-bottom: 26px;
+      }
+      .hero h1 {
+        font-size: 3.4rem;
+      }
+      .hero-subtitle {
+        max-width: 480px;
+        font-size: 1.35rem;
+      }
+      .card {
+        padding: 26px 26px;
+      }
+      .risk-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .metrics {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .metric.wide {
+        grid-column: auto;
+      }
+    }
+
+    /* Apple Pill CTA Button */
+    .cta-section {
+      margin-top: 22px;
+    }
+
+    .apple-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 20px;
+      background-color: var(--apple-blue);
+      color: #ffffff;
+      text-decoration: none;
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      border-radius: 980px;
+      box-shadow: 0 6px 18px rgba(0, 113, 227, 0.26);
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .apple-cta:active {
+      background-color: var(--apple-blue-active);
+      transform: scale(0.985);
+    }
+
+    .chevron {
+      font-size: 1.25rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .footer-note {
+      margin-top: 20px;
+      font-size: 0.74rem;
+      line-height: 1.45;
+      color: var(--text-secondary);
+      text-align: center;
+      padding: 0 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="page">
+    <!-- Video oben drüber -->
+    <div class="video-card">
+      <video controls autoplay muted loop playsinline preload="metadata">
+        <source src="video.mp4" type="video/mp4">
+        Dein Browser unterstützt dieses Video-Format leider nicht.
+      </video>
+    </div>
+
+    <header class="hero">
+      <h1>Masern</h1>
+      <p class="hero-subtitle">Eine Krankheit, die man nicht unterschätzen darf.</p>
+    </header>
+
+    <section class="card lead-card" aria-label="Wichtigste Botschaft">
+      <p class="lead-text">
+        <span class="hl hl-masern">Masern</span> sind keine harmlose Kinderkrankheit. Sie sind
+        <span class="hl hl-ansteckend">hochansteckend</span> und können
+        <span class="hl hl-folgen">schwere Folgen</span> haben. Die
+        <span class="hl hl-impfung">Impfung</span> schützt dich und besonders gefährdete Menschen.
+      </p>
+    </section>
+
+    <section class="card">
+      <span class="eyebrow">01 · Übertragung</span>
+      <h2>Extrem ansteckend über die Luft</h2>
+      <p>
+        Masernviren übertragen sich beim Atmen, Sprechen, Husten oder Niesen – ganz ohne direkten Kontakt. Eine erkrankte
+        Person steckt im Schnitt <strong>12 bis 18 Menschen</strong> an, und die Viren bleiben bis zu
+        <strong>2 Stunden</strong> in der Raumluft aktiv.
+      </p>
+    </section>
+
+    <section class="card">
+      <span class="eyebrow">02 · Risiken</span>
+      <h2>Mehr als Fieber und Ausschlag</h2>
+      <p>
+        Nach hohem Fieber, Husten, Schnupfen und entzündeten Augen folgt der typische Hautausschlag. Zudem drohen schwere
+        Komplikationen:
+      </p>
+      <div class="risk-list">
+        <div class="risk-item">
+          <strong>Lungenentzündung</strong>
+          <span>Kann die Sauerstoffversorgung schwer beeinträchtigen.</span>
+        </div>
+        <div class="risk-item">
+          <strong>Gehirnentzündung</strong>
+          <span>Kann Krampfanfälle, bleibende Schäden oder den Tod verursachen.</span>
+        </div>
+        <div class="risk-item">
+          <strong>Immunschwächung</strong>
+          <span>Schwächt das Immungedächtnis auch gegen andere Erreger.</span>
+        </div>
+        <div class="risk-item">
+          <strong>Spätfolge SSPE</strong>
+          <span>Seltene, tödliche Gehirnentzündung erst Jahre nach der Infektion.</span>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>Wichtig:</strong> Bei einer Infektion im frühen Kindesalter ist das Risiko für die Spätfolge SSPE besonders hoch.
+      </div>
+    </section>
+
+    <section class="card">
+      <span class="eyebrow">03 · Therapie</span>
+      <h2>Vorbeugen statt behandeln</h2>
+      <p>
+        Es gibt <strong>kein spezifisches Medikament</strong> gegen Masernviren – behandelt werden nur die Beschwerden.
+        Vorbeugung ist deshalb der einzige wirksame Schutz.
+      </p>
+    </section>
+
+    <section class="card">
+      <span class="eyebrow">04 · Impfschutz</span>
+      <h2>Wirksamer Schutz durch MMR-Impfung</h2>
+      <p>
+        Die Kombinationsimpfung (Masern, Mumps, Röteln) wird von der STIKO in zwei Dosen empfohlen:
+      </p>
+      <div class="dose-row">
+        <div class="dose-pill">
+          <span>1. Impfung</span>
+          <strong>Mit 11 Monaten</strong>
+        </div>
+        <div class="dose-pill">
+          <span>2. Impfung</span>
+          <strong>Mit 15 Monaten</strong>
+        </div>
+      </div>
+      <p>
+        Fehlende Impfungen lassen sich jederzeit nachholen – auch bei Erwachsenen. Impfreaktionen wie leichtes Fieber
+        oder Schmerzen am Arm sind meist mild und kurz.
+      </p>
+    </section>
+
+    <section class="card">
+      <span class="eyebrow">05 · Gemeinschaft</span>
+      <h2>Impfen schützt auch andere</h2>
+      <p>
+        Ab <strong>95 % Impfquote</strong> stoppen Infektionsketten. Das schützt Babys, die noch zu jung für die Impfung
+        sind, und Menschen mit geschwächtem Immunsystem.
+      </p>
+      <div class="metrics">
+        <div class="metric">
+          <span class="metric-value">12–18</span>
+          <span class="metric-label">Ansteckungen pro Fall</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value">~72.000</span>
+          <span class="metric-label">Todesfälle weltweit (2025)</span>
+        </div>
+        <div class="metric wide">
+          <span class="metric-value">60 Mio.+</span>
+          <span class="metric-label">verhinderte Todesfälle durch Impfungen (2000–2025)</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="cta-section">
+      <a class="apple-cta" href="mehr-infos.html">
+        <span>Hier findest du mehr Infos um dich zu schützen</span>
+        <span class="chevron" aria-hidden="true">›</span>
+      </a>
+    </div>
+
+    <p class="footer-note">
+      Quellenbasis: RKI, STIKO, WHO, Infektionsschutzgesetz (Stand 15.12.2026). Diese Übersicht ersetzt keine individuelle ärztliche Beratung.
+    </p>
+  </main>
+
+</body>
+</html>

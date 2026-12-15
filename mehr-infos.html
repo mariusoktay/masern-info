@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masern – Mehr Infos &amp; Medizinische Recherche</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --surface-alt: #f5f5f7;
+      --text-primary: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --text-body: #333336;
+      --hairline: rgba(0, 0, 0, 0.06);
+
+      --apple-blue: #0071e3;
+      --apple-blue-active: #005bb5;
+      --apple-blue-tint: rgba(0, 113, 227, 0.1);
+      --apple-red: #d70015;
+      --apple-red-tint: rgba(255, 59, 48, 0.12);
+      --apple-orange: #b25000;
+      --apple-orange-tint: rgba(255, 149, 0, 0.15);
+      --apple-green: #1f7a34;
+      --apple-green-tint: rgba(52, 199, 89, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.52;
+      padding: 16px 14px 48px;
+    }
+
+    .page {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Top Back Navigation */
+    .top-nav {
+      margin-bottom: 12px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--apple-blue);
+      text-decoration: none;
+      padding: 6px 2px;
+    }
+
+    .back-link:active {
+      opacity: 0.65;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 6px 4px 20px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--apple-blue);
+      background: var(--apple-blue-tint);
+      padding: 4px 10px;
+      border-radius: 980px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: 2.35rem;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.06;
+      margin-bottom: 8px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      line-height: 1.35;
+      color: var(--text-secondary);
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 20px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--hairline);
+      scroll-margin-top: 16px;
+    }
+
+    .eyebrow {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .card h2 {
+      font-size: 1.22rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      margin-top: 16px;
+      margin-bottom: 6px;
+    }
+
+    .card h3:first-of-type {
+      margin-top: 12px;
+    }
+
+    .card p {
+      font-size: 0.93rem;
+      color: var(--text-body);
+      margin-bottom: 10px;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .card strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Inhaltsübersicht Pills */
+    .toc-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .toc-pill {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      background: var(--surface-alt);
+      padding: 7px 12px;
+      border-radius: 980px;
+      text-decoration: none;
+      border: 1px solid var(--hairline);
+      transition: background-color 0.15s ease;
+    }
+
+    .toc-pill:active {
+      background: var(--apple-blue-tint);
+      color: var(--apple-blue);
+    }
+
+    /* Steckbrief & Key-Value Listen */
+    .kv-list {
+      margin-top: 12px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface-alt);
+    }
+
+    .kv-row {
+      display: flex;
+      flex-direction: column;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .kv-row:last-child {
+      border-bottom: none;
+    }
+
+    .kv-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 2px;
+    }
+
+    .kv-value {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    /* Phasen & Empfehlungen Tiles */
+    .stage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .stage-item {
+      background: var(--surface-alt);
+      border-radius: 13px;
+      padding: 12px 14px;
+    }
+
+    .stage-item strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .stage-item span {
+      display: block;
+      font-size: 0.87rem;
+      line-height: 1.42;
+      color: var(--text-body);
+    }
+
+    .stage-item.green {
+      background: var(--apple-green-tint);
+    }
+
+    .stage-item.green strong {
+      color: var(--apple-green);
+    }
+
+    /* Komplikationen Häufigkeitstabelle */
+    .freq-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      background: var(--surface-alt);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .freq-table th,
+    .freq-table td {
+      text-align: left;
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .freq-table th {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+    }
+
+    .freq-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .freq-badge {
+      display: inline-block;
+      font-weight: 600;
+      font-size: 0.82rem;
+      color: var(--apple-red);
+      background: var(--apple-red-tint);
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    /* Callouts */
+    .callout {
+      margin-top: 12px;
+      padding: 13px 14px;
+      border-radius: 13px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .callout.warning {
+      background: var(--apple-orange-tint);
+      color: #7c3700;
+    }
+
+    .callout.warning strong {
+      color: #5c2800;
+    }
+
+    .callout.danger {
+      background: var(--apple-red-tint);
+      color: #8f000e;
+    }
+
+    .callout.danger strong {
+      color: #6b000a;
+    }
+
+    .callout.info {
+      background: var(--apple-blue-tint);
+      color: #004994;
+    }
+
+    .callout.info strong {
+      color: #00356b;
+    }
+
+    /* Fallzahlen RKI 2019–2025 */
+    .year-chart {
+      margin: 12px 0;
+      background: var(--surface-alt);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .year-row {
+      display: grid;
+      grid-template-columns: 44px 1fr 42px;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.86rem;
+    }
+
+    .year-label {
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .bar-track {
+      height: 8px;
+      background: rgba(0, 0, 0, 0.06);
+      border-radius: 980px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--apple-blue);
+      border-radius: 980px;
+    }
+
+    .year-count {
+      text-align: right;
+      font-weight: 700;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Kennzahlen Weltweit */
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .metric {
+      background: var(--surface-alt);
+      border-radius: 13px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .metric.wide {
+      grid-column: 1 / -1;
+    }
+
+    .metric-value {
+      display: block;
+      font-size: 1.28rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--apple-blue);
+    }
+
+    .metric-label {
+      display: block;
+      font-size: 0.78rem;
+      line-height: 1.3;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Quellenverzeichnis */
+    .source-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .source-list li {
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      line-height: 1.4;
+      color: var(--text-body);
+    }
+
+    .source-list a {
+      display: block;
+      margin-top: 3px;
+      color: var(--apple-blue);
+      text-decoration: none;
+      word-break: break-all;
+      font-size: 0.78rem;
+    }
+
+    /* Desktop/Tablet Anpassung */
+    @media (min-width: 520px) {
+      body {
+        padding: 28px 20px 56px;
+      }
+      .hero h1 {
+        font-size: 3rem;
+      }
+      .card {
+        padding: 26px 26px;
+      }
+      .kv-row {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+      }
+      .kv-label {
+        flex-shrink: 0;
+        width: 140px;
+        margin-bottom: 0;
+      }
+      .kv-value {
+        text-align: right;
+      }
+      .metrics {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .metric.wide {
+        grid-column: auto;
+      }
+    }
+
+    /* Apple Pill CTA Button */
+    .cta-section {
+      margin-top: 22px;
+    }
+
+    .apple-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 20px;
+      background-color: var(--apple-blue);
+      color: #ffffff;
+      text-decoration: none;
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      border-radius: 980px;
+      box-shadow: 0 6px 18px rgba(0, 113, 227, 0.26);
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .apple-cta:active {
+      background-color: var(--apple-blue-active);
+      transform: scale(0.985);
+    }
+
+    .chevron {
+      font-size: 1.25rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .footer-note {
+      margin-top: 20px;
+      font-size: 0.74rem;
+      line-height: 1.45;
+      color: var(--text-secondary);
+      text-align: center;
+      padding: 0 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="page">
+    <nav class="top-nav" aria-label="Navigation">
+      <a class="back-link" href="index.html">
+        <span aria-hidden="true">‹</span>
+        <span>Zurück zur Übersicht</span>
+      </a>
+    </nav>
+
+    <header class="hero">
+      <span class="hero-tag">Medizinische Recherche · Stand 15.12.2026</span>
+      <h1>Masern – Mehr Infos</h1>
+      <p class="hero-subtitle">Infektionskrankheit: Ursachen, Verlauf, Impfschutz und gesetzliche Regelungen im Überblick.</p>
+    </header>
+
+    <!-- Einleitung & Steckbrief -->
+    <section class="card">
+      <span class="eyebrow">Überblick</span>
+      <h2>Steckbrief der Erkrankung</h2>
+      <p>
+        Masern sind eine weltweit verbreitete, durch Viren ausgelöste Erkrankung. Sie betreffen nicht nur Kinder und können
+        auch bei zuvor gesunden Menschen schwere Folgen haben. Ein wirksamer Impfschutz ist deshalb sowohl für den
+        Einzelnen als auch für die Bevölkerung wichtig.
+      </p>
+
+      <div class="kv-list">
+        <div class="kv-row">
+          <span class="kv-label">Erreger</span>
+          <span class="kv-value">Masernvirus (Morbillivirus)</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-label">Übertragung</span>
+          <span class="kv-value">Vor allem über die Atemluft</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-label">Inkubationszeit</span>
+          <span class="kv-value">Etwa 7–21 Tage</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-label">Leitsymptome</span>
+          <span class="kv-value">Fieber, Husten, Schnupfen, gerötete Augen, Hautausschlag</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-label">Therapie</span>
+          <span class="kv-value">Unterstützende Behandlung</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-label">Prävention</span>
+          <span class="kv-value">Masernschutzimpfung</span>
+        </div>
+      </div>
+
+      <h3>Inhaltsübersicht</h3>
+      <div class="toc-grid">
+        <a class="toc-pill" href="#sec-1">1 · Erreger &amp; Übertragung</a>
+        <a class="toc-pill" href="#sec-2">2 · Symptome &amp; Verlauf</a>
+        <a class="toc-pill" href="#sec-3">3 · Komplikationen &amp; Spätfolgen</a>
+        <a class="toc-pill" href="#sec-4">4 · Diagnostik &amp; Behandlung</a>
+        <a class="toc-pill" href="#sec-5">5 · Impfung &amp; Prävention</a>
+        <a class="toc-pill" href="#sec-6">6 · Gesetzliche Regelungen</a>
+        <a class="toc-pill" href="#sec-7">7 · Verbreitung &amp; Fazit</a>
+        <a class="toc-pill" href="#sec-8">8 · Quellenverzeichnis</a>
+      </div>
+    </section>
+
+    <!-- 1 | Erreger und Übertragung -->
+    <section class="card" id="sec-1">
+      <span class="eyebrow">01 · Grundlagen</span>
+      <h2>Erreger und Übertragung</h2>
+
+      <h3>Biologische Grundlagen</h3>
+      <p>
+        Das Masernvirus gehört zur Familie der <strong>Paramyxoviridae</strong>. Sein Erbgut besteht aus einzelsträngiger
+        RNA, die von einer Virushülle umgeben ist. Es benötigt menschliche Zellen, um sich zu vermehren. Der Mensch ist das
+        natürliche Reservoir; deshalb ist eine weltweite Ausrottung grundsätzlich möglich.
+      </p>
+
+      <h3>Was geschieht im Körper?</h3>
+      <p>
+        Nach Aufnahme über die Atemwege infiziert das Virus zunächst empfängliche Immunzellen. Es vermehrt sich und breitet
+        sich über das Lymphsystem und Blut aus. Die Immunreaktion gegen infizierte Zellen trägt zur Entstehung des
+        typischen Ausschlags bei. Zugleich kann die Infektion die Abwehr gegen andere Krankheitserreger beeinträchtigen.
+      </p>
+
+      <h3>Infektionswege</h3>
+      <p>
+        Beim Atmen, Sprechen, Husten und Niesen gelangen virushaltige Partikel in die Umgebung. Besonders in geschlossenen
+        Räumen können sich auch Menschen ohne unmittelbaren Körperkontakt anstecken. Viren können bis zu
+        <strong>etwa zwei Stunden</strong> in der Raumluft nachweisbar bleiben.
+      </p>
+
+      <h3>Ansteckungsfähigkeit</h3>
+      <p>
+        Eine erkrankte Person kann in einer vollständig empfänglichen Bevölkerung im Mittel etwa <strong>12 bis 18 weitere
+        Menschen</strong> infizieren. Diese Basisreproduktionszahl ist ein Richtwert und keine Vorhersage für jeden
+        einzelnen Kontakt. Infizierte sind üblicherweise bereits <strong>vier Tage vor bis vier Tage nach</strong> Beginn
+        des Ausschlags ansteckend. Bei schwerer Immunschwäche kann die Dauer abweichen.
+      </p>
+
+      <h3>Besonders gefährdete Personen</h3>
+      <p>
+        Säuglinge ohne ausreichenden Nestschutz, ungeimpfte Menschen, Schwangere ohne Immunität und Menschen mit
+        geschwächter Immunabwehr benötigen besonderen Schutz. Auch Erwachsene können erkranken.
+      </p>
+    </section>
+
+    <!-- 2 | Symptome und Krankheitsverlauf -->
+    <section class="card" id="sec-2">
+      <span class="eyebrow">02 · Krankheitsbild</span>
+      <h2>Symptome und Krankheitsverlauf</h2>
+      <p>
+        Der klassische Verlauf besteht aus einer symptomfreien Inkubationszeit und zwei klinischen Krankheitsphasen. Die
+        Zeitangaben sind Näherungswerte und können individuell variieren.
+      </p>
+
+      <div class="stage-list">
+        <div class="stage-item">
+          <strong>Inkubation</strong>
+          <span>Nach der Infektion zunächst keine erkennbaren Beschwerden; erste Symptome häufig nach 10–14 Tagen.</span>
+        </div>
+        <div class="stage-item">
+          <strong>Vorstadium</strong>
+          <span>Fieber, trockener Husten, Schnupfen, Lichtempfindlichkeit und entzündete Augen.</span>
+        </div>
+        <div class="stage-item">
+          <strong>Ausschlagstadium</strong>
+          <span>Wenige Tage nach den ersten Beschwerden entsteht ein fleckiger Ausschlag, zunächst meist im Gesicht und hinter den Ohren.</span>
+        </div>
+        <div class="stage-item">
+          <strong>Erholung</strong>
+          <span>Bei unkompliziertem Verlauf sinkt das Fieber; der Ausschlag verblasst innerhalb etwa einer Woche.</span>
+        </div>
+      </div>
+
+      <h3>Koplik-Flecken</h3>
+      <p>
+        Kleine helle Veränderungen an der Wangenschleimhaut sind ein charakteristischer Hinweis auf Masern. Sie können
+        schon vor dem Hautausschlag auftreten. Ihr Fehlen schließt eine Infektion nicht aus.
+      </p>
+
+      <h3>Das Masernexanthem</h3>
+      <p>
+        Der Ausschlag breitet sich vom Kopf über den Rumpf zu Armen und Beinen aus. Einzelne Flecken können
+        zusammenfließen. Bei dunkler Haut ist eine Rötung unter Umständen weniger deutlich sichtbar.
+      </p>
+
+      <h3>Immunität nach der Erkrankung</h3>
+      <p>
+        Eine überstandene Infektion führt gewöhnlich zu dauerhaftem Schutz vor erneuten Masern. Dies rechtfertigt jedoch
+        keine absichtliche Ansteckung, da die Krankheit erhebliche Risiken mit sich bringt.
+      </p>
+
+      <div class="callout danger">
+        <strong>Wann ist schnelle Hilfe notwendig?</strong><br>
+        Atemnot, Krampfanfälle, Bewusstseinsstörungen oder starke Austrocknung sind Warnzeichen. Bei lebensbedrohlichen
+        Beschwerden gilt in Deutschland der <strong>Notruf 112</strong>. Bei Masernverdacht sollte eine Arztpraxis vor dem
+        Besuch telefonisch informiert werden.
+      </div>
+    </section>
+
+    <!-- 3 | Komplikationen und Spätfolgen -->
+    <section class="card" id="sec-3">
+      <span class="eyebrow">03 · Risiken</span>
+      <h2>Komplikationen und Spätfolgen</h2>
+      <p>
+        Masern können mehrere Organsysteme betreffen. Die folgende Übersicht enthält ungefähre Häufigkeiten aus dem
+        RKI-Faktenblatt; das persönliche Risiko hängt unter anderem von Alter, Immunstatus und Versorgung ab.
+      </p>
+
+      <table class="freq-table">
+        <thead>
+          <tr>
+            <th>Komplikation</th>
+            <th>Geschätzte Häufigkeit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Mittelohrentzündung</td>
+            <td><span class="freq-badge">70–90 je 1.000</span></td>
+          </tr>
+          <tr>
+            <td>Durchfall</td>
+            <td><span class="freq-badge">80 je 1.000</span></td>
+          </tr>
+          <tr>
+            <td>Lungenentzündung</td>
+            <td><span class="freq-badge">10–60 je 1.000</span></td>
+          </tr>
+          <tr>
+            <td>Akute Gehirnentzündung</td>
+            <td><span class="freq-badge">1 je 1.000</span></td>
+          </tr>
+          <tr>
+            <td>SSPE</td>
+            <td><span class="freq-badge">4–11 je 100.000</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Akute Komplikationen</h3>
+      <p>
+        Eine Lungenentzündung kann die Sauerstoffversorgung beeinträchtigen. Eine Enzephalitis (Gehirnentzündung) kann zu
+        Krampfanfällen, neurologischen Schäden oder zum Tod führen. Bakterielle Folgeinfektionen können zusätzliche
+        Behandlungen erforderlich machen.
+      </p>
+
+      <h3>SSPE – subakute sklerosierende Panenzephalitis</h3>
+      <p>
+        Diese seltene Spätfolge entsteht durch eine anhaltende Infektion im Gehirn. Sie tritt oft erst Jahre nach den
+        Masern auf. Anfangs können Verhaltensänderungen und nachlassende geistige Fähigkeiten auffallen; später kommen
+        Bewegungsstörungen und schwere neurologische Ausfälle hinzu. Die Erkrankung verläuft tödlich. Das Risiko ist nach
+        einer Infektion im frühen Kindesalter besonders hoch.
+      </p>
+
+      <h3>Immunamnesie</h3>
+      <p>
+        Masern können Teile des immunologischen Gedächtnisses beeinträchtigen. Dadurch kann der zuvor erworbene Schutz
+        gegen andere Erreger abnehmen. Die erhöhte Anfälligkeit für weitere Infektionen kann lange nach der akuten
+        Erkrankung bestehen bleiben.
+      </p>
+
+      <h3>Schwangerschaft</h3>
+      <p>
+        Eine Infektion während der Schwangerschaft kann schwere mütterliche Erkrankungen und ungünstige
+        Schwangerschaftsausgänge begünstigen. Bei Kontakt ist eine rasche ärztliche Abklärung wichtig.
+      </p>
+    </section>
+
+    <!-- 4 | Diagnostik und Behandlung -->
+    <section class="card" id="sec-4">
+      <span class="eyebrow">04 · Medizinische Versorgung</span>
+      <h2>Diagnostik und Behandlung</h2>
+
+      <h3>Diagnose</h3>
+      <p>
+        Der ärztliche Verdacht ergibt sich aus Beschwerden, Impfstatus und möglichen Kontakten. Weil auch andere
+        Infektionen mit Fieber und Ausschlag einhergehen, ist eine Laborbestätigung wichtig.
+      </p>
+      <p>
+        Bei der PCR wird virales Erbgut beispielsweise in einem Rachenabstrich oder einer Urinprobe gesucht.
+        Blutuntersuchungen können spezifische IgM-Antikörper oder Veränderungen der IgG-Antikörper nachweisen. Der Zeitpunkt
+        der Probenentnahme und eine kürzlich erfolgte Impfung sind für die Interpretation bedeutsam.
+      </p>
+
+      <h3>Differenzialdiagnosen</h3>
+      <p>
+        Unter anderem kommen Röteln, Ringelröteln, Dreitagefieber, Scharlach und Arzneimittelreaktionen als alternative
+        Ursachen eines Ausschlags infrage. Eine sichere Unterscheidung ist anhand des Hautbilds allein nicht immer möglich.
+      </p>
+
+      <h3>Therapie</h3>
+      <p>
+        Eine routinemäßig eingesetzte spezifische antivirale Behandlung steht nicht zur Verfügung. Die Therapie richtet
+        sich nach dem Zustand der erkrankten Person: ausreichende Flüssigkeitszufuhr, Ruhe, geeignete fiebersenkende
+        Medikamente nach ärztlicher Empfehlung und gegebenenfalls Sauerstoff oder stationäre Überwachung. Antibiotika
+        wirken nicht gegen das Virus, können aber bei bakteriellen Folgeinfektionen notwendig sein.
+      </p>
+      <p>
+        Die WHO empfiehlt Vitamin A bei Kindern mit Masern unter medizinischer Anleitung. Eine eigenständige hoch
+        dosierte Einnahme ist wegen möglicher Vergiftungen nicht ratsam.
+      </p>
+
+      <div class="callout warning">
+        <strong>Verhalten bei Verdacht:</strong> Zu Hause bleiben, Kontakte vermeiden und die medizinische Einrichtung
+        vorab anrufen. Besonders Kontakte zu Säuglingen, Schwangeren ohne Immunität und immungeschwächten Personen
+        vermeiden. Das Gesundheitsamt kann weitere Schutzmaßnahmen festlegen.
+      </div>
+    </section>
+
+    <!-- 5 | Impfung und Vorbeugung -->
+    <section class="card" id="sec-5">
+      <span class="eyebrow">05 · Impfschutz</span>
+      <h2>Impfung und Vorbeugung</h2>
+
+      <h3>Funktionsweise</h3>
+      <p>
+        Die Masernimpfung enthält abgeschwächte lebende Viren. Sie regt die Bildung von Antikörpern und Gedächtniszellen
+        an. In Deutschland wird sie als Kombinationsimpfung gegen Masern, Mumps und Röteln (MMR) oder zusätzlich
+        Windpocken (MMRV) angeboten.
+      </p>
+
+      <h3>Reguläre Empfehlung der STIKO</h3>
+      <div class="stage-list">
+        <div class="stage-item green">
+          <strong>Kinder</strong>
+          <span>Erste Dosis mit 11 Monaten, zweite mit 15 Monaten. Fehlende Impfungen nachholen.</span>
+        </div>
+        <div class="stage-item green">
+          <strong>Nach 1970 geborene Erwachsene</strong>
+          <span>Eine MMR-Dosis bei unklarem Impfstatus, fehlender Impfung oder nur einer Impfung in der Kindheit.</span>
+        </div>
+        <div class="stage-item green">
+          <strong>Bestimmte beruflich exponierte Erwachsene (nach 1970 geboren)</strong>
+          <span>Insgesamt zwei Masernimpfungen, abhängig vom vorhandenen Schutz.</span>
+        </div>
+      </div>
+      <p>
+        In besonderen Situationen kann eine frühere Impfung sinnvoll sein. Zwischen zwei MMR-Dosen sollen mindestens
+        <strong>vier Wochen</strong> liegen. Zwei Dosen schützen die große Mehrheit der Geimpften.
+      </p>
+
+      <h3>Nebenwirkungen und Gegenanzeigen</h3>
+      <p>
+        Vorübergehende Schmerzen an der Einstichstelle, Fieber oder ein leichter Ausschlag sind möglich. Schwere
+        Reaktionen sind selten. Lebendimpfstoffe sind während der Schwangerschaft und bei bestimmten schweren
+        Immundefekten kontraindiziert. Ein ursächlicher Zusammenhang zwischen MMR-Impfung und Autismus ist wissenschaftlich
+        nicht belegt.
+      </p>
+
+      <div class="callout info">
+        <strong>Schutz nach einem Kontakt:</strong> Bei fehlender Immunität kann eine rasche Impfung innerhalb von
+        <strong>72 Stunden</strong> nach Exposition sinnvoll sein. Für bestimmte gefährdete Personen kommen
+        Immunglobuline innerhalb von <strong>sechs Tagen</strong> infrage. Die Entscheidung muss zeitnah ärztlich erfolgen.
+      </div>
+
+      <h3>Gemeinschaftsschutz</h3>
+      <p>
+        Eine sehr hohe Immunitätsrate unterbricht Infektionsketten und schützt auch Menschen, die nicht geimpft werden
+        können. Angestrebt werden mindestens <strong>95 % mit zwei Impfdosen</strong>.
+      </p>
+    </section>
+
+    <!-- 6 | Gesetzliche Regelungen in Deutschland -->
+    <section class="card" id="sec-6">
+      <span class="eyebrow">06 · Rechtslage (IfSG)</span>
+      <h2>Gesetzliche Regelungen in Deutschland</h2>
+
+      <h3>Masernschutzgesetz</h3>
+      <p>
+        Seit dem 1. März 2020 gelten besondere Nachweispflichten nach <strong>§ 20 Infektionsschutzgesetz (IfSG)</strong>.
+        Sie betreffen insbesondere Kinder in Gemeinschaftseinrichtungen und nach 1970 geborene Beschäftigte in bestimmten
+        Bildungs-, Betreuungs- und Gesundheitseinrichtungen.
+      </p>
+      <p>
+        Ab dem vollendeten ersten Lebensjahr ist grundsätzlich eine Impfung oder ein Immunitätsnachweis erforderlich, ab
+        dem vollendeten zweiten Lebensjahr sind grundsätzlich zwei Impfungen oder ein Immunitätsnachweis erforderlich.
+        Eine ärztlich bescheinigte medizinische Kontraindikation kann ebenfalls als Nachweis dienen. Für einzelne
+        Einrichtungen gelten besondere Vorschriften.
+      </p>
+
+      <h3>Meldepflicht</h3>
+      <p>
+        Nach <strong>§ 6 IfSG</strong> sind der ärztliche Verdacht, die Erkrankung und der Tod an Masern namentlich an das
+        Gesundheitsamt zu melden. Nach <strong>§ 7 IfSG</strong> ist auch ein auf eine akute Infektion hinweisender
+        Erregernachweis meldepflichtig. Die Meldung muss grundsätzlich unverzüglich erfolgen, spätestens innerhalb von
+        <strong>24 Stunden</strong>.
+      </p>
+
+      <h3>Gemeinschaftseinrichtungen</h3>
+      <p>
+        <strong>§ 34 IfSG</strong> regelt Betretungs- und Tätigkeitsbeschränkungen für Erkrankte und Verdachtsfälle sowie
+        unter bestimmten Voraussetzungen für Haushaltskontakte. Die Wiederzulassung hängt von der medizinischen
+        Beurteilung und den geltenden Vorgaben ab.
+      </p>
+
+      <h3>Aufgaben des Gesundheitsamts</h3>
+      <p>
+        Bei einem Fall werden mögliche Kontaktpersonen ermittelt, der Schutzstatus beurteilt und Maßnahmen zur
+        Unterbrechung der Übertragung koordiniert. Dazu können Impfangebote und zeitweilige Ausschlüsse aus Einrichtungen
+        gehören.
+      </p>
+      <p>
+        <em>Die Darstellung ist eine allgemeine Übersicht und keine individuelle Rechtsberatung. Maßgeblich ist der aktuelle Gesetzestext.</em>
+      </p>
+    </section>
+
+    <!-- 7 | Verbreitung und Fazit -->
+    <section class="card" id="sec-7">
+      <span class="eyebrow">07 · Epidemiologie &amp; Einordnung</span>
+      <h2>Verbreitung und Fazit</h2>
+
+      <h3>Deutschland (RKI-Fallzahlen, Datenstand: 31.12.2025)</h3>
+      <p>
+        Die gemeldeten Fälle schwanken erheblich. Die RKI-Zahlen zeigen den Wiederanstieg nach den Pandemiejahren und
+        einen Rückgang im Jahr 2025.
+      </p>
+
+      <div class="year-chart" aria-label="Gemeldete Masernfälle in Deutschland 2019 bis 2025">
+        <div class="year-row">
+          <span class="year-label">2019</span>
+          <div class="bar-track"><div class="bar-fill" style="width: 80%;"></div></div>
+          <span class="year-count">516</span>
+        </div>
+        <div class="year-row">
+          <span class="year-label">2020</span>
+          <div class="bar-track"><div class="bar-fill" style="width: 11.8%;"></div></div>
+          <span class="year-count">76</span>
+        </div>
+        <div class="year-row">
+          <span class="year-label">2021</span>
+          <div class="bar-track"><div class="bar-fill" style="width: 2%;"></div></div>
+          <span class="year-count">8</span>
+        </div>
+        <div class="year-row">
+          <span class="year-label">2022</span>
+          <div class="bar-track"><div class="bar-fill" style="width: 2.5%;"></div></div>
+          <span class="year-count">15</span>
+        </div>
+        <div class="year-row">
+          <span class="year-label">2023</span>
+          <div class="bar-track"><div class="bar-fill" style="width: 12.2%;"></div></div>
+          <span class="year-count">79</span>
+        </div>
+        <div class="year-row">
+          <span class="year-label">2024</span>
+          <div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div>
+          <span class="year-count">645</span>
+        </div>
+        <div class="year-row">
+          <span class="year-label">2025</span>
+          <div class="bar-track"><div class="bar-fill" style="width: 36.3%;"></div></div>
+          <span class="year-count">234</span>
+        </div>
+      </div>
+
+      <h3>Weltweite Situation</h3>
+      <p>
+        Laut WHO starben im Jahr 2025 schätzungsweise <strong>72.000 Menschen</strong> an Masern, vor allem unzureichend
+        geschützte kleine Kinder. Die globale Quote der ersten Masernimpfung betrug <strong>84 %</strong>. Für den Zeitraum
+        2000 bis 2025 schätzt die WHO, dass Impfungen mehr als <strong>60 Millionen Todesfälle</strong> verhindert haben.
+      </p>
+
+      <div class="metrics">
+        <div class="metric">
+          <span class="metric-value">~72.000</span>
+          <span class="metric-label">Todesfälle weltweit (2025)</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value">84 %</span>
+          <span class="metric-label">globale Quote 1. Impfdosis</span>
+        </div>
+        <div class="metric wide">
+          <span class="metric-value">60 Mio.+</span>
+          <span class="metric-label">verhinderte Todesfälle durch Impfungen (2000–2025)</span>
+        </div>
+      </div>
+
+      <h3>Elimination und Ausrottung</h3>
+      <p>
+        <strong>Elimination</strong> bezeichnet die Unterbrechung der dauerhaften einheimischen Übertragung in einer
+        Region. Importierte Fälle können weiterhin auftreten. <strong>Ausrottung</strong> bedeutet dagegen, dass die
+        Übertragung weltweit dauerhaft beendet ist. Impflücken, eingeschränkter Zugang zur Gesundheitsversorgung und
+        internationale Ausbrüche erschweren dieses Ziel.
+      </p>
+
+      <h3>Fazit</h3>
+      <p>
+        Masern sind keine harmlose Kinderkrankheit. Die Kombination aus hoher Übertragbarkeit, möglichen schweren
+        Organschäden und langfristiger Schwächung der Immunabwehr macht sie zu einem wichtigen Thema des öffentlichen
+        Gesundheitswesens. Impfungen, frühzeitige Diagnostik und konsequenter Infektionsschutz können Erkrankungen und
+        Folgefälle verhindern.
+      </p>
+    </section>
+
+    <!-- 8 | Quellenverzeichnis -->
+    <section class="card" id="sec-8">
+      <span class="eyebrow">08 · Nachweise</span>
+      <h2>Quellenverzeichnis</h2>
+      <p>
+        Fachinformationen und amtliche Quellen; Recherche vom 15.12.2026. Die Angaben sind zusammenfassend dargestellt.
+      </p>
+
+      <ul class="source-list">
+        <li>
+          <strong>[1] Robert Koch-Institut:</strong> RKI-Ratgeber Masern (14.11.2024).
+          <a href="https://edoc.rki.de/items/a362b5b3-8642-464f-b866-4514811fd701" target="_blank" rel="noopener">https://edoc.rki.de/items/a362b5b3-8642-464f-b866-4514811fd701</a>
+        </li>
+        <li>
+          <strong>[2] Robert Koch-Institut:</strong> Faktenblatt zur Masernimpfung.
+          <a href="https://www.rki.de/DE/Themen/Infektionskrankheiten/Impfen/Informationsmaterialien/Faktenblaetter-zum-Impfen/Masern.pdf" target="_blank" rel="noopener">https://www.rki.de/DE/Themen/Infektionskrankheiten/Impfen/Informationsmaterialien/Faktenblaetter-zum-Impfen/Masern.pdf</a>
+        </li>
+        <li>
+          <strong>[3] Robert Koch-Institut:</strong> Falldefinition Masern, Stand 01.01.2026.
+          <a href="https://www.rki.de/DE/Themen/Infektionskrankheiten/Meldewesen/Falldefinitionen/Downloads/Masern.pdf" target="_blank" rel="noopener">https://www.rki.de/DE/Themen/Infektionskrankheiten/Meldewesen/Falldefinitionen/Downloads/Masern.pdf</a>
+        </li>
+        <li>
+          <strong>[4] World Health Organization:</strong> Measles, 27.11.2026.
+          <a href="https://www.who.int/en/news-room/fact-sheets/detail/measles" target="_blank" rel="noopener">https://www.who.int/en/news-room/fact-sheets/detail/measles</a>
+        </li>
+        <li>
+          <strong>[5] Robert Koch-Institut:</strong> Schutzimpfung gegen Masern, STIKO-Informationen.
+          <a href="https://www.rki.de/DE/Themen/Infektionskrankheiten/Impfen/Impfungen-A-Z/Masern/masern-node.html" target="_blank" rel="noopener">https://www.rki.de/DE/Themen/Infektionskrankheiten/Impfen/Impfungen-A-Z/Masern/masern-node.html</a>
+        </li>
+        <li>
+          <strong>[6] Infektionsschutzgesetz:</strong> Insbesondere §§ 6, 7, 8, 9, 20 und 34.
+          <a href="https://www.gesetze-im-internet.de/ifsg/" target="_blank" rel="noopener">https://www.gesetze-im-internet.de/ifsg/</a>
+        </li>
+        <li>
+          <strong>[7] Robert Koch-Institut:</strong> FAQ zur Masernerkrankung, 14.01.2026.
+          <a href="https://www.rki.de/SharedDocs/FAQs/DE/Impfen/MMR/Masernerkrankung/FAQ-Liste_Masernerkrankung.html" target="_blank" rel="noopener">https://www.rki.de/SharedDocs/FAQs/DE/Impfen/MMR/Masernerkrankung/FAQ-Liste_Masernerkrankung.html</a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Zurück zur Startseite -->
+    <div class="cta-section">
+      <a class="apple-cta" href="index.html">
+        <span class="chevron" aria-hidden="true">‹</span>
+        <span>Zurück zur Startseite</span>
+      </a>
+    </div>
+
+    <p class="footer-note">
+      Hinweis: Die Recherche dient der allgemeinen Information und ersetzt keine ärztliche Untersuchung oder individuelle Impfberatung.
+    </p>
+  </main>
+
+</body>
+</html>
